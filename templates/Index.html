@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Classifier - CIFAR-10</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f0f2f5; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .main-card { border-radius: 20px; border: none; box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+        .btn-analyze { background: linear-gradient(45deg, #007bff, #0056b3); border: none; padding: 12px 40px; border-radius: 10px; transition: all 0.3s; }
+        .btn-analyze:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,123,255,0.4); }
+        .result-card { border-radius: 15px; border: none; transition: transform 0.3s; }
+        .result-card:hover { transform: translateY(-5px); }
+        .preview-img { max-width: 250px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-9 text-center">
+                <h1 class="display-5 fw-bold mb-2">Klasyfikator Obrazów CIFar-10</h1>
+                <p class="text-muted mb-5">Porównanie wydajności prostych i zaawansowanych architektur CNN</p>
+                
+                <div class="card main-card p-5 mb-5 bg-white">
+                    <form method="post" enctype="multipart/form-data">
+                        <div class="mb-4">
+                            <label for="formFile" class="form-label fw-bold">Wybierz zdjęcie (kot, pies, samochód...)</label>
+                            <input class="form-control form-control-lg" type="file" name="file" id="formFile" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-analyze fw-bold">Analizuj obraz</button>
+                    </form>
+                </div>
+
+                {% if img_data %}
+                <div class="mb-5">
+                    <h4 class="mb-3">Analizowany obiekt:</h4>
+                    <img src="data:image/jpeg;base64,{{ img_data }}" class="preview-img border" alt="Podgląd">
+                </div>
+                {% endif %}
+
+                {% if result %}
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="card result-card shadow-sm h-100 border-top border-5 border-warning">
+                            <div class="card-body">
+                                <h6 class="text-uppercase text-muted">Model Prosty</h6>
+                                <h2 class="card-title text-capitalize my-3">{{ result.simple }}</h2>
+                                <div class="progress" style="height: 10px;">
+                                    <div class="progress-bar bg-warning" role="progressbar" style="width: {{ result.conf_s }}%"></div>
+                                </div>
+                                <p class="mt-2 mb-0 fw-bold">{{ result.conf_s }}% pewności</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card result-card shadow-sm h-100 border-top border-5 border-success">
+                            <div class="card-body">
+                                <h6 class="text-uppercase text-muted">Model Zaawansowany</h6>
+                                <h2 class="card-title text-capitalize my-3">{{ result.advanced }}</h2>
+                                <div class="progress" style="height: 10px;">
+                                    <div class="progress-bar bg-success" role="progressbar" style="width: {{ result.conf_a }}%"></div>
+                                </div>
+                                <p class="mt-2 mb-0 fw-bold">{{ result.conf_a }}% pewności</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>
